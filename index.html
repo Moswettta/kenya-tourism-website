@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="kenyaApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discover Kenya | Tourism & Safari Guide</title>
+  <meta name="description" content="Learn about tourism in Kenya — national parks, the Great Migration, beaches, culture, and practical travel tips." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+</head>
+<body ng-controller="MainCtrl as main">
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="#home" class="logo">Kenya<span>Explore</span></a>
+      <button class="nav-toggle" aria-label="Toggle menu" ng-click="main.navOpen = !main.navOpen">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" ng-class="{'open': main.navOpen}">
+        <li><a href="#destinations" ng-click="main.navOpen = false">Destinations</a></li>
+        <li><a href="#migration" ng-click="main.navOpen = false">Migration</a></li>
+        <li><a href="#culture" ng-click="main.navOpen = false">Culture</a></li>
+        <li><a href="#when" ng-click="main.navOpen = false">When to Visit</a></li>
+        <li><a href="#quiz" ng-click="main.navOpen = false">Quiz</a></li>
+        <li><a href="#tips" ng-click="main.navOpen = false">Tips</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content container">
+      <p class="hero-eyebrow">East Africa's Jewel</p>
+      <h1>Discover the Magic of <span>Kenya</span></h1>
+      <p class="hero-sub">From the legendary Maasai Mara to pristine Indian Ocean beaches — learn why Kenya is one of the world's greatest tourism destinations.</p>
+      <div class="hero-actions">
+        <a href="#destinations" class="btn btn-primary">Explore Destinations</a>
+        <a href="#quiz" class="btn btn-outline">Test Your Knowledge</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="why section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why Kenya?</h2>
+        <p>A land of extraordinary wildlife, diverse landscapes, and rich cultures</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">S</div>
+          <h3>World-Class Safari</h3>
+          <p>Home to the Big Five and one of the highest densities of predators in Africa. Spot lions, elephants, leopards, buffalo and rhinos in stunning settings.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">M</div>
+          <h3>The Great Migration</h3>
+          <p>Witness over a million wildebeest and zebras cross the Mara River — often called the greatest wildlife spectacle on Earth.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">B</div>
+          <h3>Tropical Beaches</h3>
+          <p>Soft white sands, coral reefs and Swahili culture along the Indian Ocean coast — from Diani to the historic island of Lamu.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">L</div>
+          <h3>Diverse Landscapes</h3>
+          <p>Snow-capped Mount Kenya, the Great Rift Valley, arid northern deserts, alpine forests and tropical coast — all in one country.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="destinations section" id="destinations" ng-controller="DestCtrl as dest">
+    <div class="container">
+      <div class="section-header">
+        <h2>Top Destinations</h2>
+        <p>Iconic places every visitor should know</p>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn" ng-class="{'active': dest.filter === 'all'}" ng-click="dest.setFilter('all')">All</button>
+        <button class="filter-btn" ng-class="{'active': dest.filter === 'safari'}" ng-click="dest.setFilter('safari')">Safari Parks</button>
+        <button class="filter-btn" ng-class="{'active': dest.filter === 'coast'}" ng-click="dest.setFilter('coast')">Coast & Culture</button>
+        <button class="filter-btn" ng-class="{'active': dest.filter === 'mountain'}" ng-click="dest.setFilter('mountain')">Mountains & Lakes</button>
+      </div>
+      <div class="dest-grid">
+        <article class="dest-card" ng-repeat="d in dest.list | filter:dest.categoryFilter">
+          <div class="dest-img" ng-style="{'background-image': 'url(' + d.image + ')'}"></div>
+          <div class="dest-body">
+            <span class="tag">{{d.tag}}</span>
+            <h3>{{d.name}}</h3>
+            <p>{{d.description}}</p>
+            <ul class="dest-facts">
+              <li><strong>Best for:</strong> {{d.bestFor}}</li>
+              <li><strong>Best time:</strong> {{d.bestTime}}</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="migration section" id="migration">
+    <div class="container">
+      <div class="migration-content">
+        <div class="migration-text">
+          <h2>The Great Migration</h2>
+          <p class="lead">One of the planet's most spectacular natural events.</p>
+          <p>Every year, roughly 1.5 million wildebeest, hundreds of thousands of zebras and gazelles move in a continuous cycle between Tanzania's Serengeti and Kenya's Maasai Mara.</p>
+          <p>In Kenya, the herds typically arrive in the Mara around July and stay until October. The most dramatic moments are the river crossings of the Mara River, where crocodiles wait and predators gather.</p>
+          <div class="migration-stats">
+            <div class="stat">
+              <span class="stat-num">1.5M+</span>
+              <span class="stat-label">Wildebeest</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">Jul–Oct</span>
+              <span class="stat-label">Peak in Kenya</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">Mara River</span>
+              <span class="stat-label">Famous crossings</span>
+            </div>
+          </div>
+        </div>
+        <div class="migration-visual">
+          <div class="migration-img" style="background-image: url('images/wildebeest.webp')"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="culture section" id="culture">
+    <div class="container">
+      <div class="section-header">
+        <h2>Culture & People</h2>
+        <p>Kenya is home to more than 40 ethnic groups</p>
+      </div>
+      <div class="culture-grid">
+        <div class="culture-card">
+          <h3>Maasai</h3>
+          <p>The most internationally recognised community. Known for distinctive red shukas, beadwork, warrior traditions and living close to wildlife in the Mara and Amboseli regions. Many visitors experience a cultural visit to a manyatta (homestead).</p>
+        </div>
+        <div class="culture-card">
+          <h3>Swahili Coast</h3>
+          <p>Centuries of trade with Arabia, India and Europe created a unique Swahili culture along the coast. Lamu and Mombasa still show this heritage in architecture, language, food and music.</p>
+        </div>
+        <div class="culture-card">
+          <h3>Modern Kenya</h3>
+          <p>Nairobi is a vibrant capital with museums, markets, nightlife and a growing creative scene. Kenya's young population and tech innovation (often called "Silicon Savannah") sit alongside deep traditions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="when section" id="when">
+    <div class="container">
+      <div class="section-header">
+        <h2>Best Time to Visit</h2>
+        <p>Kenya has two main dry seasons that are ideal for most travellers</p>
+      </div>
+      <div class="when-grid">
+        <div class="when-card highlight">
+          <h3>Peak Safari Season</h3>
+          <p class="when-period">June – October</p>
+          <ul>
+            <li>Dry weather, short grass, easy wildlife viewing</li>
+            <li>Great Migration in the Maasai Mara</li>
+            <li>Cooler temperatures</li>
+            <li>Higher prices and more visitors</li>
+          </ul>
+        </div>
+        <div class="when-card">
+          <h3>Second Dry Season</h3>
+          <p class="when-period">January – February</p>
+          <ul>
+            <li>Excellent wildlife viewing</li>
+            <li>Clear skies and good Kilimanjaro views</li>
+            <li>Great for Amboseli and most parks</li>
+            <li>Slightly fewer crowds than mid-year</li>
+          </ul>
+        </div>
+        <div class="when-card">
+          <h3>Green / Rainy Seasons</h3>
+          <p class="when-period">March – May & November</p>
+          <ul>
+            <li>Lush landscapes and fewer tourists</li>
+            <li>Lower prices</li>
+            <li>Excellent birdwatching</li>
+            <li>Some roads can be muddy; afternoon showers common</li>
+          </ul>
+        </div>
+      </div>
+      <p class="when-note">Beaches are best from December to March and July to October. Many parks can be visited year-round with the right expectations.</p>
+    </div>
+  </section>
+
+  <section class="quiz section" id="quiz" ng-controller="QuizCtrl as quiz">
+    <div class="container">
+      <div class="section-header">
+        <h2>Test Your Knowledge</h2>
+        <p>A short quiz about Kenyan tourism</p>
+      </div>
+      <div class="quiz-box">
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar" ng-style="{'width': quiz.progress + '%'}"></div>
+        </div>
+        <div ng-if="!quiz.finished">
+          <div class="quiz-question">
+            <h3>Question {{quiz.current + 1}} of {{quiz.questions.length}}</h3>
+            <p style="font-size:1.15rem; margin-bottom:1.3rem; color:var(--green-dark); font-weight:500;">{{quiz.questions[quiz.current].question}}</p>
+            <div class="quiz-options">
+              <button class="quiz-option"
+                      ng-repeat="opt in quiz.questions[quiz.current].options track by $index"
+                      ng-class="{'correct': quiz.answered && $index === quiz.questions[quiz.current].answer, 'wrong': quiz.answered && $index === quiz.selected && $index !== quiz.questions[quiz.current].answer}"
+                      ng-disabled="quiz.answered"
+                      ng-click="quiz.select($index)">
+                {{opt}}
+              </button>
+            </div>
+            <div ng-if="quiz.answered">
+              <div class="quiz-feedback" ng-class="quiz.lastCorrect ? 'correct' : 'wrong'">
+                {{quiz.lastCorrect ? 'Correct! ' : 'Not quite. '}}{{quiz.questions[quiz.current].explanation}}
+              </div>
+              <button class="btn btn-primary quiz-next" ng-click="quiz.next()">
+                {{quiz.current === quiz.questions.length - 1 ? 'See Results' : 'Next Question'}}
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="quiz-result" ng-if="quiz.finished">
+          <h3>You scored {{quiz.score}} / {{quiz.questions.length}}</h3>
+          <p>{{quiz.resultMessage}}</p>
+          <button class="btn btn-primary" ng-click="quiz.restart()">Try Again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tips section" id="tips">
+    <div class="container">
+      <div class="section-header">
+        <h2>Practical Travel Tips</h2>
+        <p>Helpful things to know before you go</p>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h3>Getting Around</h3>
+          <p>Most visitors fly into Nairobi (JKIA) or Mombasa. Domestic flights and road transfers connect parks. Self-drive is possible but many prefer guided safaris.</p>
+        </div>
+        <div class="tip-card">
+          <h3>Visas & Entry</h3>
+          <p>Many nationalities can apply for an eVisa online before travel. Always check the latest requirements for your passport.</p>
+        </div>
+        <div class="tip-card">
+          <h3>Health</h3>
+          <p>Yellow fever vaccination may be required depending on your itinerary. Malaria prophylaxis is recommended for most safari areas. Drink bottled or treated water.</p>
+        </div>
+        <div class="tip-card">
+          <h3>Money</h3>
+          <p>Kenyan Shilling (KES) is the local currency. Cards are widely accepted in cities and larger lodges; carry some cash for smaller places and tips.</p>
+        </div>
+        <div class="tip-card">
+          <h3>What to Pack</h3>
+          <p>Neutral-coloured clothing for safari, warm layers for early mornings, good binoculars, sun protection, and a power bank. Respect local dress codes on the coast.</p>
+        </div>
+        <div class="tip-card">
+          <h3>Responsible Travel</h3>
+          <p>Choose operators who support conservation and communities. Keep a respectful distance from wildlife, never feed animals, and support local crafts and guides.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Created as an educational resource about tourism in Kenya. Built with AngularJS.</p>
+      <p class="footer-note">Information is for learning purposes. Always verify current travel advice, park fees and entry requirements before planning a trip. Hotel prices shown in the assistant are approximate.</p>
+    </div>
+  </footer>
+
+  <div id="chatbot" class="chatbot" ng-controller="ChatCtrl as chat">
+    <button class="chat-toggle" ng-click="chat.open = true; chat.welcome()" ng-hide="chat.open">Hotel Assistant</button>
+    <div class="chat-panel" ng-show="chat.open">
+      <div class="chat-header">
+        <div>
+          <strong>Kenya Hotel Assistant</strong>
+          <p class="chat-sub">Ask about hotels, prices and locations</p>
+        </div>
+        <button class="chat-close" ng-click="chat.open = false">Close</button>
+      </div>
+      <div class="chat-messages">
+        <div class="chat-bubble" ng-repeat="m in chat.messages" ng-class="m.who">{{m.text}}</div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" ng-model="chat.input" placeholder="e.g. hotels in Maasai Mara under 400"
+               ng-keydown="$event.keyCode === 13 && chat.send()" />
+        <button class="chat-send" ng-click="chat.send()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
