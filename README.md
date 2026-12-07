@@ -1,29 +1,24 @@
-# Kenya Tourism Educational Website
+# Kenya Tourism Educational Website (AngularJS)
 
 A modern, interactive single-page website that teaches about tourism in Kenya.
 
+## Stack
+
+- **AngularJS 1.8.3** (via Google CDN)
+- HTML5 + CSS3 (no gradients)
+- Real wildlife images in WebP format
+
 ## Features
 
-- **Hero & Introduction** – Why visit Kenya
-- **Top Destinations** with filters (Safari / Coast / Mountains)
-  - Maasai Mara, Amboseli, Tsavo, Nairobi National Park
-  - Diani Beach, Lamu, Lake Nakuru, Mount Kenya
-- **The Great Migration** facts and timing
-- **Culture** – Maasai, Swahili Coast, modern Kenya
-- **Best Time to Visit** guide
-- **Interactive Quiz** (6 questions)
-- **Practical Travel Tips**
-
-## Tech
-
-- Pure HTML, CSS & Vanilla JavaScript (no frameworks)
-- Real wildlife images saved as **WebP**
-- No CSS gradients (solid colours only)
-- Fully responsive
+- Destination cards with Angular filters (Safari / Coast / Mountains)
+- Interactive quiz (Angular controller)
+- Hotel Assistant chatbot (area + budget aware, with approximate prices and locations)
+- Mobile responsive navigation
+- No emojis
 
 ## How to run
 
-Open `index.html` in a browser, or:
+Open `index.html` in a browser (needs internet for AngularJS CDN), or:
 
 ```bash
 python3 -m http.server 8000
@@ -31,19 +26,24 @@ python3 -m http.server 8000
 
 Then visit http://localhost:8000
 
-## Folder structure
+## Structure
 
 ```
 kenya-tourism/
-├── index.html
+├── index.html      # AngularJS templates + structure
+├── app.js          # Controllers (Main, Dest, Quiz, Chat)
 ├── styles.css
-├── script.js
-├── images/          ← WebP wildlife photos
+├── images/         # WebP photos
 └── README.md
 ```
 
-## Images
+## Hotel Assistant
 
-All images are real wildlife / Kenya landscape photos converted to WebP for fast loading.
+Click "Hotel Assistant" (bottom right). Examples:
 
-Created as an educational resource about tourism in Kenya.
+- hotels in Maasai Mara
+- budget Diani
+- luxury Amboseli
+- Nairobi airport hotel
+
+Prices are approximate educational estimates only.
